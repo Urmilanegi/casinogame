@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoyalFlush Casino</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout" id="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">🃏 <span>Royal</span>Flush</div>
+    <div class="header-right" id="header-right">
+      <div class="balance-badge" id="balance-badge" style="display:none">
+        <span>💰</span>
+        <span class="amount" id="header-balance">0.00</span>
+      </div>
+      <div class="user-pill" id="user-pill" style="display:none">
+        <div class="avatar" id="user-avatar">U</div>
+        <span id="header-username"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div style="padding:16px 16px 8px;">
+      <div class="sidebar-section">LOBBY</div>
+    </div>
+    <div class="nav-item active" onclick="showPage('home')">
+      <span class="icon">🏠</span> Home
+    </div>
+
+    <div style="padding:16px 16px 8px;">
+      <div class="sidebar-section">LIVE GAMES</div>
+    </div>
+    <div class="nav-item" onclick="showPage('aviator')">
+      <span class="icon">✈️</span> Aviator
+      <div class="live-dot"></div>
+    </div>
+    <div class="nav-item" onclick="showPage('teenpatti')">
+      <span class="icon">🃏</span> Teen Patti
+    </div>
+    <div class="nav-item" onclick="showPage('roulette')">
+      <span class="icon">🎡</span> Roulette
+    </div>
+    <div class="nav-item" onclick="showPage('dice')">
+      <span class="icon">🎲</span> Dice
+    </div>
+    <div class="nav-item" onclick="showPage('slots')">
+      <span class="icon">🎰</span> Slots
+    </div>
+
+    <div style="padding:16px 16px 8px;">
+      <div class="sidebar-section">ACCOUNT</div>
+    </div>
+    <div class="nav-item" onclick="showPage('wallet')">
+      <span class="icon">💳</span> Wallet
+    </div>
+    <div id="auth-nav">
+      <div class="nav-item" onclick="showPage('auth')">
+        <span class="icon">🔐</span> Login / Register
+      </div>
+    </div>
+    <button class="logout-btn" id="logout-btn" style="display:none" onclick="logout()">Sign Out</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- AUTH PAGE -->
+    <div class="page active" id="page-auth">
+      <div class="auth-wrap">
+        <div style="text-align:center;margin-bottom:24px;font-size:40px">🃏</div>
+        <div class="auth-card">
+          <div class="auth-title">RoyalFlush Casino</div>
+          <div class="auth-sub">Register to get ₹1,000 free chips</div>
+          <div class="auth-tabs" style="margin-top:20px">
+            <div class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</div>
+            <div class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Register</div>
+          </div>
+
+          <div id="login-form">
+            <div class="form-group">
+              <label>Username</label>
+              <input type="text" id="login-user" placeholder="Enter username" autocomplete="username">
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="login-pass" placeholder="Enter password" autocomplete="current-password">
+            </div>
+            <div class="error-msg" id="login-error"></div>
+            <button class="btn btn-gold btn-full mt-8" style="margin-top:16px" onclick="doLogin()">Login</button>
+          </div>
+
+          <div id="register-form" style="display:none">
+            <div class="form-group">
+              <label>Username</label>
+              <input type="text" id="reg-user" placeholder="Choose username" autocomplete="username">
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="reg-pass" placeholder="Choose password" autocomplete="new-password">
+            </div>
+            <div class="error-msg" id="reg-error"></div>
+            <button class="btn btn-gold btn-full" style="margin-top:16px" onclick="doRegister()">Create Account</button>
+            <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--text2)">
+              🎁 Get ₹1,000 free chips on signup!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div class="page" id="page-home">
+      <div class="lobby-hero">
+        <div class="lobby-title">Welcome Back!</div>
+        <div class="lobby-sub">Real-money style games. Bet, win, and climb the leaderboard.</div>
+      </div>
+      <div class="game-cards-grid">
+        <div class="game-lobby-card" onclick="showPage('aviator')" style="--card-color:#f0b429">
+          <div class="glc-badge">LIVE</div>
+          <div class="glc-icon">✈️</div>
+          <div class="glc-name">Aviator</div>
+          <div class="glc-desc">Crash multiplier game</div>
+        </div>
+        <div class="game-lobby-card" onclick="showPage('teenpatti')" style="--card-color:#4fc3f7">
+          <div class="glc-icon">🃏</div>
+          <div class="glc-name">Teen Patti</div>
+          <div class="glc-desc">Indian poker • 2x payout</div>
+        </div>
+        <div class="game-lobby-card" onclick="showPage('roulette')" style="--card-color:#ff3d57">
+          <div class="glc-icon">🎡</div>
+          <div class="glc-name">Roulette</div>
+          <div class="glc-desc">European wheel • 36x max</div>
+        </div>
+        <div class="game-lobby-card" onclick="showPage('dice')" style="--card-color:#00e676">
+          <div class="glc-icon">🎲</div>
+          <div class="glc-name">Dice</div>
+          <div class="glc-desc">Over / Under • 99x max</div>
+        </div>
+        <div class="game-lobby-card" onclick="showPage('slots')" style="--card-color:#b39ddb">
+          <div class="glc-icon">🎰</div>
+          <div class="glc-name">Slots</div>
+          <div class="glc-desc">3-reel • 100x jackpot</div>
+        </div>
+        <div class="game-lobby-card" onclick="showPage('wallet')" style="--card-color:#f0b429">
+          <div class="glc-icon">💳</div>
+          <div class="glc-name">Wallet</div>
+          <div class="glc-desc">Deposit & withdraw</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AVIATOR PAGE -->
+    <div class="page" id="page-aviator">
+      <div class="game-page">
+        <div class="game-header">
+          <div class="game-title">✈️ Aviator <span class="tag tag-gold" style="font-size:12px;margin-left:4px">LIVE</span></div>
+          <div class="game-sub">Cash out before the plane flies away! Multiplier increases every 100ms.</div>
+        </div>
+
+        <div class="avi-history" id="avi-history"></div>
+
+        <div class="game-grid">
+          <div>
+            <div class="card" style="padding:0;overflow:hidden">
+              <div id="aviator-canvas-wrap">
+                <canvas id="avi-canvas"></canvas>
+                <div class="avi-multiplier-display" id="avi-mult" style="color:var(--green)">1.00×</div>
+                <div class="avi-state-label" id="avi-state-label">WAITING</div>
+                <div class="avi-plane" id="avi-plane" style="bottom:30px;left:30px">✈️</div>
+                <div class="avi-countdown" id="avi-countdown" style="display:none">
+                  <div class="avi-countdown-num" id="avi-cd-num">5</div>
+                  <div class="avi-countdown-label">Next Round</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bet-panel">
+            <div class="card-title">🎯 Place Bet</div>
+            <div class="form-group">
+              <label>Bet Amount</label>
+              <div class="input-row">
+                <input type="number" id="avi-bet" value="50" min="1" placeholder="Enter amount">
+                <button class="btn btn-outline btn-sm" onclick="halveBet('avi-bet')">½</button>
+                <button class="btn btn-outline btn-sm" onclick="doubleBet('avi-bet')">2×</button>
+              </div>
+            </div>
+            <div class="bet-shortcuts">
+              <div class="bet-shortcut" onclick="setBet('avi-bet',10)">₹10</div>
+              <div class="bet-shortcut" onclick="setBet('avi-bet',50)">₹50</div>
+              <div class="bet-shortcut" onclick="setBet('avi-bet',100)">₹100</div>
+              <div class="bet-shortcut" onclick="setBet('avi-bet',500)">₹500</div>
+            </div>
+            <div class="form-group">
+              <label>Auto Cashout (optional)</label>
+              <input type="number" id="avi-auto-cashout" placeholder="e.g. 2.50" step="0.01" min="1.01">
+            </div>
+            <button class="btn btn-gold btn-full btn-lg" id="avi-bet-btn" onclick="aviBet()">Place Bet</button>
+            <button class="btn btn-green btn-full btn-lg" id="avi-cashout-btn" onclick="aviCashout()" style="display:none">💸 Cash Out</button>
+
+            <div class="divider"></div>
+
+            <div class="result-display" id="avi-result">
+              <div class="result-label">Last Result</div>
+              <div class="result-value" id="avi-last-crash">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEEN PATTI PAGE -->
+    <div class="page" id="page-teenpatti">
+      <div class="game-page">
+        <div class="game-header">
+          <div class="game-title">🃏 Teen Patti</div>
+          <div class="game-sub">Player vs Dealer — best 3-card hand wins. 2× payout on win.</div>
+        </div>
+        <div class="game-grid">
+          <div>
+            <div class="tp-table">
+              <div class="tp-area">
+                <div class="tp-area-label">🤖 Dealer</div>
+                <div class="tp-cards" id="tp-dealer-cards">
+                  <div class="card-3d hidden"></div>
+                  <div class="card-3d hidden"></div>
+                  <div class="card-3d hidden"></div>
+                </div>
+                <div style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.4)" id="tp-dealer-rank"></div>
+              </div>
+              <div class="tp-vs" id="tp-result-msg">vs</div>
+              <div class="tp-area">
+                <div class="tp-area-label">👤 Player</div>
+                <div class="tp-cards" id="tp-player-cards">
+                  <div class="card-3d hidden"></div>
+                  <div class="card-3d hidden"></div>
+                  <div class="card-3d hidden"></div>
+                </div>
+                <div style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.4)" id="tp-player-rank"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card bet-panel">
+            <div class="card-title">🎯 Place Bet</div>
+            <div class="form-group">
+              <label>Bet Amount</label>
+              <div class="input-row">
+                <input type="number" id="tp-bet" value="50" min="1">
+                <button class="btn btn-outline btn-sm" onclick="halveBet('tp-bet')">½</button>
+                <button class="btn btn-outline btn-sm" onclick="doubleBet('tp-bet')">2×</button>
+              </div>
+            </div>
+            <div class="bet-shortcuts">
+              <div class="bet-shortcut" onclick="setBet('tp-bet',10)">₹10</div>
+              <div class="bet-shortcut" onclick="setBet('tp-bet',50)">₹50</div>
+              <div class="bet-shortcut" onclick="setBet('tp-bet',100)">₹100</div>
+              <div class="bet-shortcut" onclick="setBet('tp-bet',500)">₹500</div>
+            </div>
+            <button class="btn btn-gold btn-full btn-lg" id="tp-play-btn" onclick="playTeenPatti()">Deal Cards</button>
+            <div class="divider"></div>
+            <div class="result-display" id="tp-result-display">
+              <div class="result-label">Result</div>
+              <div class="result-value" id="tp-result-val">—</div>
+              <div class="result-sub" id="tp-result-sub"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROULETTE PAGE -->
+    <div class="page" id="page-roulette">
+      <div class="game-page">
+        <div class="game-header">
+          <div class="game-title">🎡 Roulette</div>
+          <div class="game-sub">European wheel — pick a number or colour. Up to 36× payout.</div>
+        </div>
+        <div class="game-grid">
+          <div class="card">
+            <div class="roulette-wrap">
+              <canvas id="roulette-canvas" width="240" height="240"></canvas>
+              <div class="result-display" style="width:100%">
+                <div class="result-label">Last Spin</div>
+                <div class="result-value" id="rou-result-num">—</div>
+                <div class="result-sub" id="rou-result-sub"></div>
+              </div>
+              <div style="width:100%">
+                <div class="card-title" style="margin-bottom:8px">Choose Bet Type</div>
+                <!-- Colour & simple bets -->
+                <div class="bet-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px">
+                  <div class="bet-cell red-bet" onclick="selectRouletteBet('red','')" id="rb-red">🔴 Red</div>
+                  <div class="bet-cell black-bet" onclick="selectRouletteBet('black','')" id="rb-black">⚫ Black</div>
+                  <div class="bet-cell green-bet" onclick="selectRouletteBet('number','0')" id="rb-0">0</div>
+                </div>
+                <div class="bet-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px">
+                  <div class="bet-cell special" onclick="selectRouletteBet('even','')" id="rb-even">Even</div>
+                  <div class="bet-cell special" onclick="selectRouletteBet('odd','')" id="rb-odd">Odd</div>
+                  <div class="bet-cell special" onclick="selectRouletteBet('low','')" id="rb-low">1-18</div>
+                  <div class="bet-cell special" onclick="selectRouletteBet('high','')" id="rb-high">19-36</div>
+                </div>
+                <div class="bet-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px">
+                  <div class="bet-cell special" onclick="selectRouletteBet('dozen1','')" id="rb-d1">1st 12</div>
+                  <div class="bet-cell special" onclick="selectRouletteBet('dozen2','')" id="rb-d2">2nd 12</div>
+                  <div class="bet-cell special" onclick="selectRouletteBet('dozen3','')" id="rb-d3">3rd 12</div>
+                </div>
+                <!-- Number grid 1-36 -->
+                <div class="bet-grid" id="rou-num-grid" style="grid-template-columns:repeat(9,1fr)"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bet-panel">
+            <div class="card-title">🎯 Place Bet</div>
+            <div style="background:var(--surface2);border-radius:8px;padding:10px;margin-bottom:12px;font-size:12px;color:var(--text2)">
+              Selected: <span id="rou-bet-label" style="color:var(--gold);font-weight:600">None</span>
+            </div>
+            <div class="form-group">
+              <label>Bet Amount</label>
+              <div class="input-row">
+                <input type="number" id="rou-bet" value="50" min="1">
+                <button class="btn btn-outline btn-sm" onclick="halveBet('rou-bet')">½</button>
+                <button class="btn btn-outline btn-sm" onclick="doubleBet('rou-bet')">2×</button>
+              </div>
+            </div>
+            <div class="bet-shortcuts">
+              <div class="bet-shortcut" onclick="setBet('rou-bet',10)">₹10</div>
+              <div class="bet-shortcut" onclick="setBet('rou-bet',50)">₹50</div>
+              <div class="bet-shortcut" onclick="setBet('rou-bet',100)">₹100</div>
+              <div class="bet-shortcut" onclick="setBet('rou-bet',500)">₹500</div>
+            </div>
+            <button class="btn btn-gold btn-full btn-lg" id="rou-spin-btn" onclick="spinRoulette()">🎡 Spin</button>
+            <div class="divider"></div>
+            <div class="result-display" id="rou-result-panel">
+              <div class="result-label">Win Amount</div>
+              <div class="result-value" id="rou-win-val">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DICE PAGE -->
+    <div class="page" id="page-dice">
+      <div class="game-page">
+        <div class="game-header">
+          <div class="game-title">🎲 Dice</div>
+          <div class="game-sub">Roll under or over your chosen target. Payout scales with difficulty.</div>
+        </div>
+        <div class="game-grid">
+          <div>
+            <div class="card">
+              <div class="dice-display">
+                <div class="dice-result-num" id="dice-num" style="color:var(--text3)">—</div>
+                <div style="width:100%;max-width:400px">
+                  <div class="dice-bar-wrap" id="dice-bar-wrap">
+                    <div class="dice-bar-fill" id="dice-bar-fill" style="width:50%"></div>
+                    <div class="dice-target-line" id="dice-target-line" style="left:50%"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:var(--text3)">
+                    <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+                  </div>
+                </div>
+              </div>
+              <div class="payout-info" style="margin-top:16px">
+                <div class="payout-stat">
+                  <div class="label">Win Chance</div>
+                  <div class="value" id="dice-win-chance">50%</div>
+                </div>
+                <div class="payout-stat">
+                  <div class="label">Multiplier</div>
+                  <div class="value" id="dice-multiplier">1.98×</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bet-panel">
+            <div class="card-title">🎯 Place Bet</div>
+            <div class="form-group">
+              <label>Bet Amount</label>
+              <div class="input-row">
+                <input type="number" id="dice-bet" value="50" min="1">
+                <button class="btn btn-outline btn-sm" onclick="halveBet('dice-bet')">½</button>
+                <button class="btn btn-outline btn-sm" onclick="doubleBet('dice-bet')">2×</button>
+              </div>
+            </div>
+            <div class="bet-shortcuts">
+              <div class="bet-shortcut" onclick="setBet('dice-bet',10)">₹10</div>
+              <div class="bet-shortcut" onclick="setBet('dice-bet',50)">₹50</div>
+              <div class="bet-shortcut" onclick="setBet('dice-bet',100)">₹100</div>
+              <div class="bet-shortcut" onclick="setBet('dice-bet',500)">₹500</div>
+            </div>
+            <div class="form-group">
+              <label>Target: <span id="dice-target-label">50</span></label>
+              <input type="range" id="dice-target" min="2" max="98" value="50" oninput="updateDiceUI()">
+            </div>
+            <div class="dice-controls">
+              <div class="dice-dir-btn under active" id="dir-under" onclick="setDiceDir('under')">⬇ Under</div>
+              <div class="dice-dir-btn over" id="dir-over" onclick="setDiceDir('over')">⬆ Over</div>
+            </div>
+            <button class="btn btn-gold btn-full btn-lg" style="margin-top:12px" id="dice-roll-btn" onclick="rollDice()">🎲 Roll Dice</button>
+            <div class="divider"></div>
+            <div class="result-display" id="dice-result-panel">
+              <div class="result-label">Result</div>
+              <div class="result-value" id="dice-result-val">—</div>
+              <div class="result-sub" id="dice-result-sub"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLOTS PAGE -->
+    <div class="page" id="page-slots">
+      <div class="game-page">
+        <div class="game-header">
+          <div class="game-title">🎰 Slots</div>
+          <div class="game-sub">3-reel slot machine. Match symbols for big payouts. 7×7×7 = 100×!</div>
+        </div>
+        <div class="game-grid">
+          <div>
+            <div class="slots-machine">
+              <div class="slots-reels">
+                <div class="reel" id="reel-0">🎰</div>
+                <div class="reel" id="reel-1">🎰</div>
+                <div class="reel" id="reel-2">🎰</div>
+              </div>
+              <div class="result-display" style="margin-bottom:16px" id="slots-result-area">
+                <div class="result-label">Result</div>
+                <div class="result-value" id="slots-result-val">—</div>
+                <div class="result-sub" id="slots-result-sub"></div>
+              </div>
+              <div class="slots-payout-table">
+                <div class="slots-pay-row"><span>7️⃣7️⃣7️⃣</span><span class="mult">100×</span></div>
+                <div class="slots-pay-row"><span>💎💎💎</span><span class="mult">25×</span></div>
+                <div class="slots-pay-row"><span>⭐⭐⭐</span><span class="mult">15×</span></div>
+                <div class="slots-pay-row"><span>🔔🔔🔔</span><span class="mult">10×</span></div>
+                <div class="slots-pay-row"><span>🍇🍇🍇</span><span class="mult">5×</span></div>
+                <div class="slots-pay-row"><span>🍊🍊🍊</span><span class="mult">4×</span></div>
+                <div class="slots-pay-row"><span>🍋🍋🍋</span><span class="mult">3×</span></div>
+                <div class="slots-pay-row"><span>🍒🍒🍒</span><span class="mult">2×</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card bet-panel">
+            <div class="card-title">🎯 Place Bet</div>
+            <div class="form-group">
+              <label>Bet Amount</label>
+              <div class="input-row">
+                <input type="number" id="slots-bet" value="50" min="1">
+                <button class="btn btn-outline btn-sm" onclick="halveBet('slots-bet')">½</button>
+                <button class="btn btn-outline btn-sm" onclick="doubleBet('slots-bet')">2×</button>
+              </div>
+            </div>
+            <div class="bet-shortcuts">
+              <div class="bet-shortcut" onclick="setBet('slots-bet',10)">₹10</div>
+              <div class="bet-shortcut" onclick="setBet('slots-bet',50)">₹50</div>
+              <div class="bet-shortcut" onclick="setBet('slots-bet',100)">₹100</div>
+              <div class="bet-shortcut" onclick="setBet('slots-bet',500)">₹500</div>
+            </div>
+            <button class="btn btn-gold btn-full btn-lg" id="slots-spin-btn" onclick="spinSlots()">🎰 Spin!</button>
+            <div class="divider"></div>
+            <div class="result-display" id="slots-win-panel">
+              <div class="result-label">Win Amount</div>
+              <div class="result-value" id="slots-win-val">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WALLET PAGE -->
+    <div class="page" id="page-wallet">
+      <div style="max-width:520px;margin:0 auto">
+        <div class="game-header">
+          <div class="game-title">💳 Wallet</div>
+          <div class="game-sub">Manage your balance</div>
+        </div>
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-title">💰 Balance</div>
+          <div style="font-family:'Rajdhani',sans-serif;font-size:42px;font-weight:700;color:var(--gold)">
+            ₹<span id="wallet-balance">0.00</span>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">⬆ Deposit</div>
+          <div class="input-row">
+            <input type="number" id="dep-amount" placeholder="Amount (min ₹10)" min="10">
+            <button class="btn btn-green" onclick="doDeposit()">Deposit</button>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <div class="bet-shortcut" onclick="setBet('dep-amount',100)">₹100</div>
+            <div class="bet-shortcut" onclick="setBet('dep-amount',500)">₹500</div>
+            <div class="bet-shortcut" onclick="setBet('dep-amount',1000)">₹1000</div>
+            <div class="bet-shortcut" onclick="setBet('dep-amount',5000)">₹5000</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">⬇ Withdraw</div>
+          <div class="input-row">
+            <input type="number" id="wdw-amount" placeholder="Amount (min ₹10)" min="10">
+            <button class="btn btn-red" onclick="doWithdraw()">Withdraw</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div id="toast-container"></div>
+<script src="app.js"></script>
+</body>
+</html>

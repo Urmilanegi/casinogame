@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+casino.db
+casino.db-shm
+casino.db-wal
+npm-debug.log*
